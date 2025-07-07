@@ -69,4 +69,4 @@ group :production do
   gem 'pg' # PostgreSQL
   gem 'rails_12factor' # Better logging and static assets
 end
-gem "tailwindcss-rails", "~> 4.2"
+gem "tailwindcss-rails", "~> 4.3"
