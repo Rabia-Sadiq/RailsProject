@@ -1,70 +1,113 @@
-## 📊 Project Completion Status
+# 👗 AI Fashion Stylist
 
-| Submission Phase | Tasks Completed | Completion |
-|------------------|------------------|------------|
-| ✅ **Submission 1** | 9 out of 9 (UI partially done)|  70%** |
-| 🕒 **Submission 2** | 4 out of 4 | 30%** |
+A full-stack Ruby on Rails app that finds your skin undertone, generates a personalized color palette, and recommends dresses from Pakistani fashion brands that match it. It also includes an OpenAI-powered styling chatbot and a weather-based outfit-of-the-day feature.
 
-> **🔢 Total Project Completion: 100%
-> ** Remaining project: 0
+> **Demo:** [add link or video here] &nbsp;|&nbsp; **Stack:** Ruby on Rails · PostgreSQL · Devise · Tailwind CSS · OpenAI API · Python (Selenium, OpenCV)
 
 ---
 
-## ✅ Completed Features
-User Authentication: Signup and login functionality implemented using Devise in Ruby on Rails.
+## 📌 Overview
 
-Undertone Quiz: A simple quiz that determines the user's skin undertone.
+Most fashion sites let you filter by size and price, but not by what actually suits you. This project asks a few questions about your undertone, turns the answers into a color palette, and filters a catalog of real products by those colors.
 
-Color Palette Generator: Personalized color palette generated based on the quiz results.
+The catalog was built from scratch: most Pakistani fashion brands do not offer public APIs, and the Kaggle datasets I found contained only images and titles, so I collected product data with Selenium and detected each item's dominant color from its image.
 
-Product Catalog: Dresses displayed in a grid layout and filtered according to the user’s color preferences.
+## ✨ Features
 
-Filtering and Sorting: Users can filter dresses by various criteria (price,brand) and sort products (by price).
+**Personalization**
+- **Undertone quiz:** a short quiz that determines the user's skin undertone
+- **Color palette generator:** a personalized palette generated from the quiz result (rule-based mapping)
+- **Palette-matched catalog:** dresses displayed in a grid and filtered by the user's palette
 
-Favorite Dresses: Users can add dresses to their favorites and remove them from the favorites list.
+**Shopping**
+- Filter dresses by price and brand, and sort by price
+- Favorites: add and remove dresses from a personal list
 
-Backend (Rails): All necessary models, controllers, and business logic implemented to support the features.
+**AI features**
+- **Styling chatbot:** an OpenAI-powered stylist chatbot for outfit questions
+- **Weather-based Outfit of the Day:** suggests colors and outfits based on the current weather in the user's city
+- **Mood-based outfit suggestions:** a basic mood selector that suggests outfit styles
 
-Database Design (PostgreSQL): Tables created for users, products, quiz results, palettes, and favorites.
+**Accounts and quality**
+- Signup and login with Devise
+- Automated tests covering signup/login, the quiz, filtering, product management, and favorites
 
-Testing: Automated tests added to verify key features like user signup/login, quiz functionality, filtering, product management, and favorite dress functionality work correctly and reliably.
+## 📦 Data Pipeline
 
-- AI-Powered Chatbot Stylist using local model (no external API pressure)
-- Mood-based outfit suggestion UI (basic version)
-- 🌤️ Weather-based Outfit of the Day (OOTD) – suggests colors and outfits based on current weather in user’s city
-- UI Design:** Basic layout using grid for dresses; overall UI is still minimal and needs polish.
-- Frontend Styling:** Tailwind used, but not fully structured or responsive.
-- Responsiveness:** Mobile-friendly design is pending.
-- Full application testing and bug fixing.
+Product data was collected once with custom Python scripts and loaded into PostgreSQL.
 
+1. **Scraping (Selenium):** for each product, the scripts collect title, image, color, price, and product link from brand websites (for example Sapphire and Junaid Jamshed).
+2. **Color detection (OpenCV / scikit-image):** the dominant color is extracted from each product image and stored as a color tag, which powers the palette matching.
+3. **Import:** the cleaned data is imported into the Rails database.
 
-## 📦 Dataset & Scraping
+The scraping scripts live in a separate repository: [MyScrappers](https://github.com/Rabia-Sadiq/MyScrappers).
 
-Since most Pakistani fashion brands do **not provide APIs**, I wrote **custom Python scripts using Selenium** to scrape product data such as:
-
-- **Product Title**
-- **Image**
-- **Color**
-- **Price**
-- **Product Link**
-
-Additionally, public datasets on Kaggle contained **only images and product titles**, so I could not use them directly. Therefore:
-
-- ✅ I **collected real-time product data** from brand websites (like Sapphire, Junaid Jamshed, etc.).
-- ✅ I wrote a **color detection script** to extract the dominant color from product images using Python and OpenCV/skimage libraries.
-
-This allowed me to build a realistic product database with color-tagged clothing items to support the **color-matching** and **personalized palette** features in the app.
-I have uploaded it on another repo https://github.com/Rabia-Sadiq/MyScrappers
----
+> Product data was collected for educational purposes. Product images, names, and trademarks belong to their respective brands.
 
 ## 🛠️ Tech Stack
 
-- **Backend:** Ruby on Rails
-- **Frontend:** Tailwind CSS (basic usage)
-- **Database:** PostgreSQL
-- **Authentication:** Devise
-- **Web Scraping:** Python (Selenium)
-- **Image Color Detection:** Python (OpenCV / scikit-image)
+| Layer | Technology |
+|---|---|
+| Backend | Ruby on Rails |
+| Database | PostgreSQL |
+| Authentication | Devise |
+| Frontend | Tailwind CSS |
+| AI | OpenAI API (styling chatbot) |
+| Data collection | Python, Selenium |
+| Color detection | Python, OpenCV / scikit-image |
+| Testing | Rails automated tests |
 
----
+## 🚀 Getting Started
 
+### Prerequisites
+- Ruby (version in `.ruby-version`), Rails, and PostgreSQL
+- An [OpenAI API key](https://platform.openai.com)
+- An API key for the weather service used by the outfit-of-the-day feature
+
+### Setup
+
+```bash
+git clone https://github.com/Rabia-Sadiq/RailsProject.git
+cd RailsProject
+
+bundle install
+cp .env.example .env        # then add your keys (see below)
+bin/rails db:setup
+bin/rails server            # http://localhost:3000
+```
+
+Environment variables (`.env`):
+
+```
+OPENAI_API_KEY=your_openai_key
+WEATHER_API_KEY=your_weather_api_key
+```
+
+> Never commit `.env` or `config/master.key`. Both should be listed in `.gitignore`.
+
+### Run the tests
+
+```bash
+bin/rails test
+```
+
+## ⚠️ Limitations
+
+- The undertone quiz is a simple rule-based quiz, not a scientifically validated skin analysis
+- The color palette is generated by rules from the quiz result, not by a machine-learning model
+- Dominant-color detection can be skewed by backgrounds or models in product photos
+- Product data is a one-time snapshot and does not update when brand websites change
+- The chatbot depends on the OpenAI API (needs a key, network access, and usage costs)
+
+## 🗺️ Roadmap
+
+- Keep the product catalog in sync with brand websites
+- Improve color detection by masking out backgrounds
+- Let the chatbot use the user's palette and favorites as context
+- Add more brands and categories beyond dresses
+
+## 👩‍💻 Author
+
+**Rabia Sadiq**
+- LinkedIn: [linkedin.com/in/rabia-sadiq-73656a270](https://www.linkedin.com/in/rabia-sadiq-73656a270/)
+- GitHub: [github.com/Rabia-Sadiq](https://github.com/Rabia-Sadiq)
